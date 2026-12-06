@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Smart Home Elderly",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "mpu", "top": -150, "left": -180, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": 23.2, "left": -218.58, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -134.1,
+      "left": 186.6,
+      "attrs": { "temperature": "18.8", "humidity": "96.5" }
+    },
+    { "type": "wokwi-led", "id": "green", "top": 20, "left": 200, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "red", "top": 100, "left": 200, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 55, "left": 120, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 135, "left": 120, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buzz", "top": 232.8, "left": 193.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "mpu:VCC", "esp:3V3", "red", [] ],
+    [ "mpu:GND", "esp:GND.1", "black", [] ],
+    [ "mpu:SDA", "esp:21", "green", [] ],
+    [ "mpu:SCL", "esp:22", "blue", [] ],
+    [ "pir:VCC", "esp:5V", "red", [] ],
+    [ "pir:GND", "esp:GND.1", "black", [] ],
+    [ "pir:OUT", "esp:27", "green", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.2", "black", [] ],
+    [ "dht:SDA", "esp:4", "green", [] ],
+    [ "esp:18", "r1:1", "green", [] ],
+    [ "r1:2", "green:A", "green", [] ],
+    [ "green:C", "esp:GND.2", "black", [] ],
+    [ "esp:19", "r2:1", "orange", [] ],
+    [ "r2:2", "red:A", "orange", [] ],
+    [ "red:C", "esp:GND.2", "black", [] ],
+    [ "buzz:2", "esp:23", "purple", [] ],
+    [ "buzz:1", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
